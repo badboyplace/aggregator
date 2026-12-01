@@ -54,13 +54,13 @@ jobs:
           fi
 
           if [ -z "$GIST_LINK" ]; then
-              echo "Error: environment 'GIST_LINK' is not valid, should be 'username/gist_id' format"
+              echo "Error: environment 'GIST_LINK' cannot be empty"
               exit 1
           fi
 
           LINK_PARTS=$(echo "$GIST_LINK" | awk -F'/' 'NF==2 && $1!="" && $2!=""')
           if [ -z "$LINK_PARTS" ]; then
-              echo "Error: environment 'GIST_LINK' is not valid, should be 'username/gist_id' format'
+              echo "Error: environment 'GIST_LINK' is not valid, should be 'username/gist_id' format"
               exit 1
           fi
 
