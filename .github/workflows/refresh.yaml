@@ -1,8 +1,8 @@
 name: Refresh
 on:
-  # performed every two hours
+  # performed every two hours, offset from the top of the hour
   schedule:
-    - cron: "0 */2 * * *"
+    - cron: "17 */2 * * *"
   workflow_dispatch:
 
 concurrency:
