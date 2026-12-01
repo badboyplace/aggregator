@@ -44,11 +44,7 @@ jobs:
           cache: "pip"
 
       - name: Install
-        uses: actions/setup-python@v5
-        with:
-          python-version: "3.x"
-          architecture: "x64"
-          cache: "pip"
+        run: pip3 install -r requirements.txt
 
       - name: Check
         run: |
@@ -58,13 +54,13 @@ jobs:
           fi
 
           if [ -z "$GIST_LINK" ]; then
-              echo "Error: environment 'GIST_LINK' cannot be empty"
+              echo "Error: environment 'GIST_LINK' is not valid, should be 'username/gist_id' format"
               exit 1
           fi
 
           LINK_PARTS=$(echo "$GIST_LINK" | awk -F'/' 'NF==2 && $1!="" && $2!=""')
           if [ -z "$LINK_PARTS" ]; then
-              echo "Error: environment 'GIST_LINK' is not valid, should be 'username/gist_id' format"
+              echo "Error: environment 'GIST_LINK' is not valid, should be 'username/gist_id' format'
               exit 1
           fi
 
